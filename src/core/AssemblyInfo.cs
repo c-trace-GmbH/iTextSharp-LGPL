@@ -53,6 +53,5 @@ using System.Runtime.CompilerServices;
 //   (*) Delay Signing is an advanced option - see the Microsoft .NET Framework
 //       documentation for more information on this.
 //
-[assembly: AssemblyDelaySign(false)]
-[assembly: AssemblyKeyFile("..\\..\\itextsharp.snk")]
-[assembly: AssemblyKeyName("")]
+// Strong-name signing is configured in the SDK-style project (SignAssembly / AssemblyOriginatorKeyFile).
+// The deprecated AssemblyKeyFile/AssemblyKeyName/AssemblyDelaySign attributes were removed (CS1699).

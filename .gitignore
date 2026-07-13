@@ -1,0 +1,11 @@
+## Build output
+[Bb]in/
+[Oo]bj/
+
+## Rider / VS
+.idea/
+.vs/
+*.user
+
+## Internal packaging metadata (must not be published)
+packaging.props

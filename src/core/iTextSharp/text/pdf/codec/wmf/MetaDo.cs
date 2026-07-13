@@ -471,7 +471,7 @@ namespace iTextSharp.text.pdf.codec.wmf
                     }
                     string s;
                     try {
-                        s = System.Text.Encoding.GetEncoding(1252).GetString(text, 0, k);
+                        s = System.Text.Encoding.GetEncoding(MetaFont.CharsetToCodepage(state.CurrentFont.charset)).GetString(text, 0, k);
                     }
                     catch  {
                         s = System.Text.ASCIIEncoding.ASCII.GetString(text, 0, k);

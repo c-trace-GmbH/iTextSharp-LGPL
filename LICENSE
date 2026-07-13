@@ -1,0 +1,29 @@
+iTextSharp 4.1.6 — c-trace internal fork
+=========================================
+
+Copyright (C) 1999-2009 Bruno Lowagie and Paulo Soares. All Rights Reserved.
+Fork modifications Copyright (C) c-trace GmbH.
+
+This software is dual-licensed, unchanged from the upstream iTextSharp 4.1.6
+release, under EITHER of:
+
+  * Mozilla Public License, Version 1.1 (MPL 1.1)
+    https://www.mozilla.org/en-US/MPL/1.1/
+
+  * GNU Lesser General Public License, Version 2.1 (LGPL 2.1)
+    https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt
+
+You may use each source file under either license, at your option, exactly as
+described in that file's header. The per-file license headers are authoritative
+and have been preserved verbatim in every source file.
+
+This fork does NOT relicense the code. It is NOT an official iText release and
+is NOT affiliated with iText Group NV. It is distinct from iText 5.x / 7+, which
+are licensed under the AGPL / a commercial license; no code from those versions
+was used here.
+
+Full canonical license texts:
+  MPL 1.1  -> https://www.mozilla.org/en-US/MPL/1.1/
+  LGPL 2.1 -> https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt
+
+See CHANGES.md for the exact modifications and provenance.

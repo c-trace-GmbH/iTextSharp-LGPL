@@ -85,13 +85,38 @@ namespace iTextSharp.text.pdf.codec.wmf {
         int italic;
         bool underline;
         bool strikeout;
-        int charset;
+        internal int charset;
         int pitchAndFamily;
         string faceName = "arial";
         BaseFont font = null;
 
         public MetaFont() {
             type = META_FONT;
+        }
+
+        // --- c-trace fix: WMF/CP125x charset handling ---------------------------------------------
+        // Maps the WMF font charset (Win32 LOGFONT lfCharSet id) to the matching single-byte codepage
+        // and iTextSharp encoding name. The mapping is a PUBLIC FACT from the Win32 API (wingdi.h
+        // LOGFONT charset constants): ANSI_CHARSET=0, EASTEUROPE_CHARSET=238, RUSSIAN_CHARSET=204,
+        // GREEK_CHARSET=161, TURKISH_CHARSET=162, HEBREW_CHARSET=177, ARABIC_CHARSET=178,
+        // BALTIC_CHARSET=186, VIETNAMESE_CHARSET=163  ->  Windows codepages 1250..1258.
+        // Charset 0/1 -> codepage 1252 => identical to unmodified iTextSharp 4.1.6 behaviour.
+        // Derived independently from iTextSharp 4.1.6 + the documented Win32 WMF/codepage behaviour.
+        // No code was copied from iText 5.x / 7+ (AGPL/commercial) versions.
+        internal static int CharsetToCodepage(int charset) {
+            switch (charset) {
+                case 238: return 1250; case 204: return 1251; case 161: return 1253;
+                case 162: return 1254; case 177: return 1255; case 178: return 1256;
+                case 186: return 1257; case 163: return 1258; default: return 1252;
+            }
+        }
+
+        internal static string CharsetToEncodingName(int charset) {
+            switch (charset) {
+                case 238: return "Cp1250"; case 204: return "Cp1251"; case 161: return "Cp1253";
+                case 162: return "Cp1254"; case 177: return "Cp1255"; case 178: return "Cp1256";
+                case 186: return "Cp1257"; case 163: return "Cp1258"; default: return "Cp1252";
+            }
         }
 
         public void Init(InputMeta meta) {
@@ -128,7 +153,7 @@ namespace iTextSharp.text.pdf.codec.wmf {
             get {
                 if (font != null)
                     return font;
-                iTextSharp.text.Font ff2 = FontFactory.GetFont(faceName, BaseFont.CP1252, true, 10, ((italic != 0) ? iTextSharp.text.Font.ITALIC : 0) | ((bold != 0) ? iTextSharp.text.Font.BOLD : 0));
+                iTextSharp.text.Font ff2 = FontFactory.GetFont(faceName, CharsetToEncodingName(charset), true, 10, ((italic != 0) ? iTextSharp.text.Font.ITALIC : 0) | ((bold != 0) ? iTextSharp.text.Font.BOLD : 0));
                 font = ff2.BaseFont;
                 if (font != null)
                     return font;
@@ -179,7 +204,7 @@ namespace iTextSharp.text.pdf.codec.wmf {
                         }
                     }
                 }
-                font = BaseFont.CreateFont(fontName, BaseFont.CP1252, false);
+                font = BaseFont.CreateFont(fontName, CharsetToEncodingName(charset), false);
         
                 return font;
             }
