@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <PackageId>Ctrace.iTextSharp-LGPL</PackageId>
+    <Authors>c-trace GmbH</Authors>
+    <Company>c-trace GmbH</Company>
+    <Description>Zu internen Zwecken angepasster Fork von iTextSharp um Sonderzeichenprobleme zu lösen.</Description>
+  </PropertyGroup>
+</Project>

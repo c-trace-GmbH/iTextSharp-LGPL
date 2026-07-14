@@ -15,9 +15,8 @@
     <IncludeSymbols>false</IncludeSymbols>
   </PropertyGroup>
 
-  <!-- Package id/version/description/authors are supplied by a local, untracked packaging.props
-       (see .gitignore). Without it the project builds a plain, unbranded 'itextsharp' assembly. -->
-  <Import Project="packaging.props" Condition="Exists('packaging.props')" />
+  <!-- Package id/authors/description live in packaging.props. -->
+  <Import Project="packaging.props" />
 
   <ItemGroup>
     <EmbeddedResource Include="iTextSharp\text\pdf\fonts\Courier.afm"              LogicalName="iTextSharp.text.pdf.fonts.Courier.afm" />
