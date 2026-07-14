@@ -7,5 +7,3 @@
 .vs/
 *.user
 
-## Internal packaging metadata (must not be published)
-packaging.props
